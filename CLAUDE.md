@@ -1,12 +1,12 @@
 # Project instructions
 
-## Planned stack
+## Stack
 
-- React for the user interface
+- Next.js App Router, with Server Components by default
 - TypeScript for application code
-- Vite for local development and builds
+- Tailwind CSS, using the design tokens in `app/globals.css`
 
-The application has not been scaffolded yet. Confirm before adding dependencies or generating application code.
+Screens are listed in `SPEC.md`. Confirm before adding dependencies.
 
 ## Conventions
 

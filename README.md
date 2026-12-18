@@ -1,23 +1,23 @@
-# Capstone Project
+# AI Chat Capstone
 
-> Work in progress. This repository is being prepared for the Flyrank AI internship capstone.
+My Frontend AI Engineering capstone for the FlyRank AI internship. It is a streaming AI chat app.
 
-## Overview
+**Status:** skeleton. Every screen in [SPEC.md](./SPEC.md) has a route; the chat itself is not built yet.
 
-This is the single repository for my Frontend AI Engineering capstone. I will choose and document the project idea in a later assignment, then build on this repository throughout the track.
+## Stack
 
-## Planned stack
+Next.js (App Router), TypeScript and Tailwind CSS, deployed on Vercel. Pages are Server Components. Only the navigation is a Client Component, because it highlights the current page.
 
-- React
-- TypeScript
-- Vite
+## Run it locally
 
-This is the planned stack for the project setup. The application has not been scaffolded yet.
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-## Status
+The app runs without any keys. `.env.example` lists the variable names; real values go in `.env.local` or Vercel, never in Git.
 
-Repository setup is in progress.
+## Deployment
 
-## Getting started
-
-Setup instructions will be added when the application is scaffolded.
+Vercel builds a preview for every pushed branch and deploys `main` to production. `/health` shows live fetched data.
