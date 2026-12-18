@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* Base design tokens. Use these names in components, not raw colours. */
+:root {
+  --background: #f8faf9;
+  --surface: #ffffff;
+  --foreground: #14211c;
+  --muted: #52635b;
+  --border: #d5dfda;
+  --accent: #0b6b4a;
+  --on-accent: #ffffff;
+  --danger: #b42318;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0e1613;
+    --surface: #16211d;
+    --foreground: #e8f0ec;
+    --muted: #a3b5ac;
+    --border: #2b3b34;
+    --accent: #5fd3a4;
+    --on-accent: #0e1613;
+    --danger: #ff9b8f;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans);
+  --radius-card: 0.75rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
