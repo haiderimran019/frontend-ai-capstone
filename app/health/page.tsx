@@ -20,12 +20,16 @@ async function checkHealth(): Promise<Result> {
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) throw new Error(`Status API returned ${res.status}`);
-    const data = await res.json();
+    const { page, status } = await res.json();
+    const fields = [page.name, status.description, page.updated_at];
+    if (!fields.every((field) => typeof field === "string" && field !== "")) {
+      throw new Error("Status API answered in a format this page cannot read");
+    }
     return {
       ok: true,
-      source: data.page.name,
-      status: data.status.description,
-      updatedAt: data.page.updated_at,
+      source: page.name,
+      status: status.description,
+      updatedAt: page.updated_at,
       ms: Math.round(performance.now() - start),
     };
   } catch (error) {
@@ -58,7 +62,7 @@ async function HealthResult() {
         <>
           <h2 className="font-semibold text-danger">Data fetch failed</h2>
           <p className="mt-2 text-muted">
-            The app is running, but the status API did not answer. Reload to try again.
+            The app is running, but the status API did not give a usable answer. Reload to try again.
           </p>
         </>
       )}
