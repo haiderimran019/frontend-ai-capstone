@@ -11,4 +11,4 @@ A chat app where a user asks a question, sees the answer stream in, and can retu
 | About | `/about` | Explain the project and its limits |
 | Health | `/health` | Show live fetched data to prove the deployment works |
 
-Status: every screen is routed. Only Home and Health have working content; the rest are placeholders.
+Status: every screen is routed. Home, About and Health have working content. Chat, History and Settings are placeholders. The `ready` flags in `lib/routes.ts` show the same status in the app.
